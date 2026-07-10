@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eef4ee;
+  --ink: #0b3d1f;
+  --card: #ffffff;
+  --sub: #2f5b3d;
+  --dot: #cfe3d2;
+  --neon: #12a850;
+  --neon-soft: #3ddc84;
+}
+[data-theme="dark"] {
+  --bg: #030904;
+  --ink: #39ff6a;
+  --card: #05130a;
+  --sub: #4dff88;
+  --dot: #0d2a15;
+  --neon: #39ff6a;
+  --neon-soft: #7dffb3;
+}
+
+html, body { margin: 0; padding: 0; background: var(--bg); }
+
+body {
+  color: var(--ink);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  cursor: url("/images/cursor.png") 2 2, auto;
+  user-select: none;
+}
+
+a { color: var(--neon); text-decoration: none; }
+a:hover { color: var(--neon-soft); }
+
+/* ---------- Matrix / hacker theme layer ---------- */
+
+/* CRT scanlines, sits above the matrix rain, below UI */
+.crt-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 255, 106, 0.035) 2px,
+    rgba(0, 0, 0, 0) 3px
+  );
+  mix-blend-mode: overlay;
+}
+[data-theme="dark"] .crt-overlay {
+  box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes neon-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--neon)); }
+  50% { filter: drop-shadow(0 0 9px var(--neon-soft)); }
+}
+.pulse-glow { animation: neon-pulse 2.4s ease-in-out infinite; }
+.glow-text {
+  text-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
+}
+
+/* Glitch title effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: hidden; opacity: 0.75;
+}
+.glitch::before {
+  color: #ff2e6c;
+  clip-path: inset(0 0 55% 0);
+  animation: glitch-a 3.4s infinite linear;
+}
+.glitch::after {
+  color: #24e0ff;
+  clip-path: inset(55% 0 0 0);
+  animation: glitch-b 2.6s infinite linear;
+}
+@keyframes glitch-a {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  93% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  95% { transform: translate(-1px, 0); }
+}
+@keyframes glitch-b {
+  0%, 90%, 100% { transform: translate(0, 0); }
+  91% { transform: translate(2px, -1px); }
+  92% { transform: translate(-2px, 1px); }
+  93% { transform: translate(1px, 0); }
+}
+
+/* Sprite sheet animations. Sheet: 9 cols x 12 rows of 128px display frames.
+   Rows 0-3 walk (up/left/down/right), 4-7 slash, 8-11 idle (2 frames). */
+@keyframes kblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes sprite-idle { from { background-position-x: 0px; } to { background-position-x: -256px; } }
+@keyframes sprite-walk { from { background-position-x: -128px; } to { background-position-x: -1152px; } }
+@keyframes sprite-slash { from { background-position-x: 0px; } to { background-position-x: -768px; } }
